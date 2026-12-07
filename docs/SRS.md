@@ -1,26 +1,54 @@
+# Software Requirements Specification (SRS)
+## Online Library System
 
-# Software Requirements Specification: Online Library System
+**Version:** 1.0  
+**Date:** 07 December 2026  
+**Author:** Raheema Abdul Majeed
 
-## Version History
+---
 
-| Version | Date | Author | Approver | Change |
+## 1. Version History
+
+| Version | Date | Description |
+|---|---|---|
+| 0.1 | 07-Dec-2026 | Initial draft of 13 requirements |
+| 1.0 | 07-Dec-2026 | Approved baseline of 13 requirements |
+
+## 2. Project Overview
+
+The Online Library System will help library members search for books, borrow and return books, and manage their library accounts. Librarians will be able to manage book records and track book availability.
+
+## 3. Functional and Non-Functional Requirements
+
+| ID | Requirement Description | Source | Priority | Acceptance Criteria |
 |---|---|---|---|---|
-| 0.1 | 07-Dec-2026 | Raheema | | Initial draft |
+| REQ-001 | The system shall allow visitors to register as members using their name, member ID, and email. | Librarian interview | Must | Duplicate member IDs are rejected, and a confirmation email is sent. |
+| REQ-002 | The system shall allow registered members to log in using their email and password. | Student survey | Must | After 3 failed login attempts, the account is locked for 15 minutes. |
+| REQ-003 | The system shall allow members to search the catalogue by book title, author, or ISBN. | Student survey | Must | Partial title searches return matching books. If no books match, "No results found" is displayed. |
+| REQ-004 | The system shall allow registered members to borrow up to 5 books at a time. | Librarian interview | Must | The system refuses a 6th book and displays an appropriate message. |
+| REQ-005 | The system shall allow librarians to record returned books and mark them as available. | Issue-desk observation | Must | After a book is returned, its status appears as Available in search results. |
+| REQ-006 | The system shall set a loan period of 14 days and display the due date to members. | Library policy document | Must | The due date is calculated as the borrow date plus 14 days and shown on the borrow confirmation. |
+| REQ-007 | The system shall calculate a fine of Rs. 20 per day for each overdue day after a 3-day grace period. | Workshop | Should | Fine = Rs. 20 × (days late − 3), with a minimum of Rs. 0. A book returned 5 days late has a fine of Rs. 40. |
+| REQ-008 | The system shall send members an email reminder 2 days before the book due date. | Student survey | Should | An email reminder is sent 48 hours before the due date. |
+| REQ-009 | The system shall allow members to reserve books that are currently on loan. | Student survey | Should | Members are notified when the reserved book is returned. The reservation is held for 2 days. |
+| REQ-010 | The system shall allow librarians to add, edit, and remove catalogue records. | Librarian interview | Must | A new catalogue record appears in search results immediately after saving. |
+| REQ-011 | The system shall display catalogue search results within 3 seconds for 95% of queries when the catalogue contains up to 50,000 records. | Workshop with IT team | Should | A load test confirms that the 95th percentile response time is 3 seconds or less. |
+| REQ-012 | The system shall suggest up to 5 books to members based on their borrowing history. | Workshop | Could | Suggested books do not include books the member has already borrowed. |
+| REQ-013 | The system may provide a native mobile application for library members in a future release. | Student survey | Won't this release | Not applicable to the current release. This requirement is deferred to a future release. |
 
-## Requirements
+## 4. Requirement Status
 
-| ID | Requirement | MoSCoW | Source | Acceptance Criteria | Status |
-|---|---|---|---|---|---|
-| REQ-001 | The system shall allow a visitor to register as a member using name, member ID and email. | Must | Librarian interview | A duplicate member ID is rejected; a confirmation email is sent. | Approved |
-| REQ-002 | The system shall allow a registered member to log in with email and password. | Must | Student survey | After 3 failed attempts the account is locked for 15 minutes. | Approved |
-| REQ-003 | The system shall allow a member to search the catalogue by title, author or ISBN. | Must | Student survey | A partial title returns matching books; no match shows "No results found". | Approved |
-| REQ-004 | The system shall allow a registered member to borrow up to 5 books at a time. | Must | Librarian interview | A 6th borrow is refused with a message. | Approved |
-| REQ-005 | The system shall allow a librarian to record the return of a book and mark it available. | Must | Issue-desk observation | After return, the book shows as Available in search. | Approved |
-| REQ-006 | The system shall set a loan period of 14 days and display the due date. | Must | Library policy document | Due date = borrow date + 14 days and is shown on the borrow confirmation. | Approved |
-| REQ-007 | The system shall charge a fine of Rs. 20 per day for each day a book is overdue beyond a 3-day grace period. | Should | Workshop (conflict resolved) | Fine = Rs. 20 × (days late − 3), minimum 0. A book 5 days late costs Rs. 40. | Approved |
-| REQ-008 | The system shall email a reminder to the member 2 days before the due date. | Should | Student survey | Email is sent 48 hours before the due date. | Approved |
-| REQ-009 | The system shall allow a member to reserve a book that is currently on loan. | Should | Student survey | Member is notified when the book is returned; reservation is held for 2 days. | Approved |
-| REQ-010 | The system shall allow a librarian to add, edit and remove catalogue records. | Must | Librarian interview | A new record appears in search results immediately after saving. | Approved |
-| REQ-011 | The system shall display search results within 3 seconds for 95% of queries on a catalogue of up to 50,000 records. | Should | Workshop with IT team | A load test shows the 95th percentile response time is 3 seconds or less. | Approved |
-| REQ-012 | The system shall suggest up to 5 books based on a member's borrowing history. | Could | Workshop | Suggestions exclude books the member already borrowed. | Approved |
-| REQ-013 | The system shall provide a native mobile app. | Won't (this release) | Student survey | Not applicable: deferred to a later release. | Deferred |
+| Requirement ID | Status |
+|---|---|
+| REQ-001 to REQ-012 | Approved |
+| REQ-013 | Deferred |
+
+## 5. Baseline Information
+
+**Baseline Version:** 1.0  
+**Baseline Date:** 07 December 2026  
+**Total Requirements:** 13  
+**Approved Requirements:** 12  
+**Deferred Requirements:** 1  
+
+This document represents the approved baseline for the Online Library System requirements.
